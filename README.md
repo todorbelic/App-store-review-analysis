@@ -14,11 +14,11 @@ Ovaj projekat bavi se prikupljanjem, čuvanjem, obradom i vizualizacijom takvih 
 
 ## 2. Persone
 
-### Persona 1 — Product Manager
+### Persona 1 - Product Manager
 
 Zanima ga kako korisnici reaguju na nove verzije aplikacije, koji problemi se ponavljaju u recenzijama i kako se sentiment menja kroz vreme. Želi da dobije upozorenje kada neka aplikacija naglo padne u ocenama nakon update-a, kao i da razume koje kategorije grešaka dominiraju u negativnim recenzijama.
 
-### Persona 2 — Konsultant
+### Persona 2 - Konsultant
 
 Konsultant koji analizira konkurentske aplikacije za više klijenata. Zanima ga poređenje performansi aplikacija po kategorijama, trendovi sentimenta na različitim tržištima (SAD, Evropa, Indija), kao i identifikacija aplikacija koje dobijaju neuobičajeno visok broj negativnih recenzija u kratkom periodu (tzv. review bombing).
 
@@ -26,7 +26,7 @@ Konsultant koji analizira konkurentske aplikacije za više klijenata. Zanima ga 
 
 ## 3. Skupovi podataka
 
-### 3.1 Primarni skup — Google Play Store (web scraping)
+### 3.1 Primarni skup - Google Play Store (web scraping)
 
 Primarni, istorijski skup podataka prikuplja se tehnikom web scraping-a korišćenjem Python biblioteke `google-play-scraper`. Podaci se skupljaju za top 100 aplikacija po kategorijama, iz više zemalj, pri čemu se za svaku aplikaciju skupljaju i recenzije i metapodaci aplikacije.
 
@@ -55,13 +55,13 @@ Primarni, istorijski skup podataka prikuplja se tehnikom web scraping-a korišć
 | `content_rating` | STRING | Uzrasna kategorija (Everyone, Teen...) |
 | `ad_supported` | BOOLEAN | Da li sadrži reklame |
 
-### 3.2 Sekundarni skup — Apple RSS Feed API (real-time tok)
+### 3.2 Sekundarni skup - Apple RSS Feed API (real-time tok)
 
 Sekundarni skup podataka prikuplja se periodičnim povlačenjem podataka sa Apple App Store RSS Feed API-ja. API je besplatan i javan, ne zahteva autentifikaciju, a vraća poslednjih 50 recenzija po aplikaciji po zahtevu. Polling se vrši na svakih 5 minuta za izabrane aplikacije, pri čemu se svaka nova recenzija objavljuje u Apache Kafka temu.
 
 **Endpoint:** `https://itunes.apple.com/{country}/rss/customerreviews/id={app_id}/sortBy=mostRecent/json`
 
-#### Kolone — Apple stream recenzije
+#### Kolone - Apple stream recenzije
 
 | Kolona | Tip | Opis |
 |---|---|---|
