@@ -6,7 +6,7 @@
 
 ## 1. Domen i motivacija
 
-Tržište mobilnih aplikacija jedan je od najdinamičnijih segmenata digitalne ekonomije. Google Play Store i Apple App Store zajedno broje više od pet miliona aktivnih aplikacija, a svakodnevno pristaju milioni novih korisničkih recenzija. Svaka recenzija predstavlja dragocen signal — o kvalitetu aplikacije, o reagovanju developera na probleme, o uticaju novih verzija na korisničko iskustvo.
+Tržište mobilnih aplikacija jedan je od najdinamičnijih segmenata digitalne ekonomije. Google Play Store i Apple App Store zajedno broje više od pet miliona aktivnih aplikacija, a svakodnevno pristaju milioni novih korisničkih recenzija. Svaka recenzija predstavlja dragocen signal - o kvalitetu aplikacije, o reagovanju developera na probleme, o uticaju novih verzija na korisničko iskustvo.
 
 Ovaj projekat bavi se prikupljanjem, čuvanjem, obradom i vizualizacijom takvih recenzija, sa ciljem izvlačenja upotrebljivih saznanja za različite zainteresovane strane u industriji mobilnih aplikacija.
 
@@ -84,13 +84,13 @@ Implementiraju se kao Apache Spark batch upiti nad curated zonom jezera podataka
 1. Koje aplikacije su zabeležile najveći pad prosečne ocene u mesecu nakon objavljivanja nove verzije? 
 2. Koja kategorija aplikacija ima najnegativniji prosečan sentiment recenzija? *(NLP + agregacija po kategoriji)*
 3. Koje ključne reči se najčešće pojavljuju u recenzijama sa ocenom 1 i 2, po kategoriji? *(keyword extraction)*
-4. Kako se prosečna ocena svake aplikacije menja kroz mesece — trend rasta ili pada? *(time series, window funkcija)*
+4. Kako se prosečna ocena svake aplikacije menja kroz mesece - trend rasta ili pada? *(time series, window funkcija)*
 5. Koje aplikacije imaju najveću disperziju ocena (polarizovane recenzije)? *(standardna devijacija po aplikaciji)*
 6. Da li postoji korelacija između dužine teksta recenzije i date ocene?
 7. Koje aplikacije imaju najviše recenzija koje pominju reči "crash", "bug", "freeze" ili "broken"?
 8. Koji developeri konzistentno dobijaju visoke ocene kroz sve svoje aplikacije? *(window RANK po developeru)*
 9. Da li aplikacije koje nude in-app kupovine (`offers_iap = true`) imaju lošije ocene od besplatnih bez IAP?
-10. Koje aplikacije su imale naglo povećanje negativnih recenzija u kratkom periodu — detekcija review bombing-a? *(rolling window)*
+10. Koje aplikacije su imale naglo povećanje negativnih recenzija u kratkom periodu - detekcija review bombing-a? *(rolling window)*
 11. Koliki procenat negativnih recenzija dobija odgovor od developera (`dev_reply IS NOT NULL`), po kategoriji?
 12. Kako se sentiment recenzija razlikuje po zemljama za iste aplikacije? *(agregacija po country + app_name)*
 
@@ -101,7 +101,7 @@ Implementiraju se kao Apache Spark batch upiti nad curated zonom jezera podataka
 Implementiraju se kao Apache Flink stream transformacije nad Apple RSS tokom podataka, uz korišćenje windowing-a i spajanja sa batch podacima iz curated zone.
 
 1. Koji je trenutni prosečni sentiment novih Apple recenzija u sliding window-u od 30 minuta, po kategoriji? 
-2. Da li neka aplikacija dobija neuobičajeno veliki broj negativnih recenzija upravo sada — anomaly?
+2. Da li neka aplikacija dobija neuobičajeno veliki broj negativnih recenzija upravo sada - anomaly?
 3. Koje ključne reči dominiraju u recenzijama koje pristižu u realnom vremenu, u poslednjih 15 minuta? 
 4. Kako se prosečna ocena Apple recenzija u sliding window-u od 1 sat poredi sa istorijskim prosekom iz Google Play batch podataka?
 5. Koje aplikacije u realnom vremenu beleže pad ocene ispod praga od 3.0 u poslednjih 2 sata? 
